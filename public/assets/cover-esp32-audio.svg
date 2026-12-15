@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <pattern id="grid1" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#334155" opacity="0.45" />
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#0B0E14" />
+  <rect width="1200" height="630" fill="url(#grid1)" />
+  <rect x="28" y="28" width="1144" height="574" rx="12" fill="none" stroke="#1F2937" stroke-width="2" />
+  <text x="64" y="82" font-family="monospace" font-size="16" fill="#10B981" letter-spacing="2">PRJ-01 // FLAGSHIP // ESP32-S3</text>
+  <rect x="975" y="58" width="160" height="32" rx="4" fill="#121721" stroke="#F59E0B" stroke-width="1.5" />
+  <text x="1055" y="79" font-family="monospace" font-size="13" fill="#F59E0B" text-anchor="middle">NDA-SANITIZED</text>
+  <text x="64" y="138" font-family="sans-serif" font-size="36" font-weight="700" fill="#F3F4F6">Stereo Audio DSP &amp; Wear-Sensing Recorder</text>
+  <text x="64" y="172" font-family="monospace" font-size="16" fill="#9CA3AF">16 kHz PCM • 20ms SpeexDSP • 4-Bit SDMMC • Multi-Sensor Wake</text>
+  
+  <g transform="translate(64, 240)">
+    <rect x="0" y="20" width="210" height="110" rx="8" fill="#121721" stroke="#1F2937" stroke-width="2" />
+    <text x="105" y="58" font-family="monospace" font-size="14" fill="#10B981" text-anchor="middle">STEREO I2S</text>
+    <text x="105" y="84" font-family="sans-serif" font-size="15" fill="#F3F4F6" text-anchor="middle">Dual MEMS Mics</text>
+    <text x="105" y="106" font-family="monospace" font-size="12" fill="#9CA3AF" text-anchor="middle">DMA Ring Buffer</text>
+    <line x1="210" y1="75" x2="275" y2="75" stroke="#10B981" stroke-width="2.5" />
+    <polygon points="275,70 285,75 275,80" fill="#10B981" />
+    <rect x="285" y="0" width="250" height="150" rx="8" fill="#121721" stroke="#10B981" stroke-width="2" />
+    <text x="410" y="38" font-family="monospace" font-size="14" fill="#10B981" text-anchor="middle">ON-DEVICE DSP</text>
+    <path d="M 315 85 Q 335 45, 355 85 T 395 85 T 435 85 T 475 85 T 505 85" fill="none" stroke="#10B981" stroke-width="2.5" />
+    <text x="410" y="128" font-family="monospace" font-size="12" fill="#9CA3AF" text-anchor="middle">20ms Frame Noise Cancel</text>
+    <line x1="535" y1="75" x2="600" y2="75" stroke="#10B981" stroke-width="2.5" />
+    <polygon points="600,70 610,75 600,80" fill="#10B981" />
+    <rect x="610" y="20" width="210" height="110" rx="8" fill="#121721" stroke="#1F2937" stroke-width="2" />
+    <text x="715" y="58" font-family="monospace" font-size="14" fill="#10B981" text-anchor="middle">4-BIT SDMMC</text>
+    <text x="715" y="84" font-family="sans-serif" font-size="15" fill="#F3F4F6" text-anchor="middle">Chunked WAV</text>
+    <text x="715" y="106" font-family="monospace" font-size="12" fill="#9CA3AF" text-anchor="middle">Power-Loss Safe</text>
+    <line x1="820" y1="75" x2="885" y2="75" stroke="#9CA3AF" stroke-width="2" stroke-dasharray="6,4" />
+    <polygon points="885,70 895,75 885,80" fill="#9CA3AF" />
+    <rect x="895" y="20" width="177" height="110" rx="8" fill="#121721" stroke="#1F2937" stroke-width="2" />
+    <text x="983" y="58" font-family="monospace" font-size="14" fill="#F3F4F6" text-anchor="middle">CLOUD SYNC</text>
+    <text x="983" y="84" font-family="sans-serif" font-size="15" fill="#9CA3AF" text-anchor="middle">REST Batch</text>
+    <text x="983" y="106" font-family="monospace" font-size="12" fill="#10B981" text-anchor="middle">Threshold Trigger</text>
+  </g>
+  
+  <rect x="64" y="455" width="1072" height="90" rx="8" fill="#121721" stroke="#1F2937" stroke-width="1.5" />
+  <text x="96" y="492" font-family="monospace" font-size="14" fill="#F59E0B">WAKE GATE //</text>
+  <text x="225" y="492" font-family="sans-serif" font-size="15" fill="#F3F4F6">6-Axis IMU + Optical Proximity Fusion  →  STANDBY (Deep Sleep) ↔ ACTIVE</text>
+  <text x="96" y="522" font-family="monospace" font-size="13" fill="#9CA3AF">TARGET: ESP32-S3  |  FRAMEWORK: Arduino-ESP32 + FreeRTOS  |  STATUS: PRODUCTION-READY</text>
+</svg>

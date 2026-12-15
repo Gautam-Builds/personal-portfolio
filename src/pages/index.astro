@@ -1,0 +1,186 @@
+---
+import { getCollection } from "astro:content";
+// Component Imports
+import CallToAction from "../components/CallToAction.astro";
+// Page section components
+import ContactCTA from "../components/ContactCTA.astro";
+import Grid from "../components/Grid.astro";
+import Hero from "../components/Hero.astro";
+import Icon from "../components/Icon.astro";
+import Pill from "../components/Pill.astro";
+import PortfolioPreview from "../components/PortfolioPreview.astro";
+import Skills from "../components/Skills.astro";
+// Layout import — provides basic page elements: <head>, <nav>, <footer> etc.
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+// Content Fetching: List four featured work projects sorted by featuredOrder
+const projects = (await getCollection("work"))
+	.filter((project) => project.data.featured)
+	.sort((a, b) => a.data.featuredOrder - b.data.featuredOrder)
+	.slice(0, 4);
+
+// Full Astro Component Syntax:
+// https://docs.astro.build/basics/astro-components/
+---
+
+<BaseLayout
+	title="Gautam Sunil — Deep Tech, ML & Embedded AI Engineer"
+	description="Portfolio of Gautam Sunil — building production ML/AI systems, embedded firmware, and deep-tech robotics from hardware to cloud."
+>
+	<div class="stack gap-20 lg:gap-48">
+		<div class="wrapper stack gap-8 lg:gap-20">
+			<header class="hero">
+				<Hero
+					title="Gautam Sunil"
+					tagline="I build production ML/AI systems, resource-constrained hardware, and deep-tech robotics—bridging models cleanly to edge devices and cloud backends."
+					align="start"
+				>
+					<p class="status-line">
+						● Deep Tech, ML &amp; Embedded AI Engineer | Open to Roles &amp; Select Consulting
+					</p>
+					<div class="roles">
+						<Pill>
+							<Icon icon="code" size="1.33em" /> Machine Learning &amp; AI
+						</Pill>
+						<Pill>
+							<Icon icon="terminal-window" size="1.33em" /> Embedded &amp; Edge AI
+						</Pill>
+						<Pill>
+							<Icon icon="rocket-launch" size="1.33em" /> Deep Tech &amp; Robotics
+						</Pill>
+						<Pill>
+							<Icon icon="strategy" size="1.33em" /> Hardware-to-Cloud
+						</Pill>
+					</div>
+				</Hero>
+			</header>
+
+			<Skills />
+		</div>
+
+		<main class="wrapper stack gap-20 lg:gap-48">
+			<section class="section with-background with-cta">
+				<header class="section-header stack gap-2 lg:gap-4">
+					<h3>Selected Engineering Work</h3>
+					<p>
+						Sanitized commercial case studies and open-source
+						hardware work—focused on constraints, architectural
+						trade-offs, and field reliability.
+					</p>
+				</header>
+
+				<div class="gallery">
+					<Grid variant="offset">
+						{projects.map((project) => (
+							<li>
+								<PortfolioPreview project={project} />
+							</li>
+						))}
+					</Grid>
+				</div>
+
+				<div class="cta">
+					<CallToAction href="/work/">
+						View All
+						<Icon icon="arrow-right" size="1.2em" />
+					</CallToAction>
+				</div>
+			</section>
+		</main>
+
+		<ContactCTA />
+	</div>
+</BaseLayout>
+
+<style>
+	.hero {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 2rem;
+	}
+
+	.status-line {
+		font-family: var(--font-mono);
+		color: #10b981;
+		font-size: var(--text-sm);
+		margin-bottom: 0.5rem;
+	}
+
+	.roles {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.5rem;
+		margin-top: 0.5rem;
+	}
+
+	@media (min-width: 50em) {
+		.hero {
+			align-items: flex-start;
+			padding-inline: 2.5rem;
+			gap: 2.5rem;
+		}
+
+		.roles {
+			justify-content: flex-start;
+		}
+	}
+
+	/* ====================================================== */
+
+	.section {
+		display: grid;
+		gap: 2rem;
+	}
+
+	.with-background {
+		position: relative;
+	}
+
+	.section-header {
+		justify-self: center;
+		text-align: center;
+		max-width: 50ch;
+		font-size: var(--text-md);
+		color: var(--gray-300);
+	}
+
+	.section-header h3 {
+		font-size: var(--text-2xl);
+	}
+
+	@media (min-width: 50em) {
+		.section {
+			grid-template-columns: repeat(4, 1fr);
+			grid-template-areas: "header header header header" "gallery gallery gallery gallery";
+			gap: 5rem;
+		}
+
+		.section.with-cta {
+			grid-template-areas: "header header header cta" "gallery gallery gallery gallery";
+		}
+
+		.section-header {
+			grid-area: header;
+			font-size: var(--text-lg);
+		}
+
+		.section-header h3 {
+			font-size: var(--text-4xl);
+		}
+
+		.with-cta .section-header {
+			justify-self: flex-start;
+			text-align: left;
+		}
+
+		.gallery {
+			grid-area: gallery;
+		}
+
+		.cta {
+			grid-area: cta;
+		}
+	}
+</style>

@@ -1,0 +1,214 @@
+---
+import ContactCTA from "../components/ContactCTA.astro";
+import Hero from "../components/Hero.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+	title="About | Gautam Sunil"
+	description="About Gautam Sunil — Embedded AI & Edge Systems Engineer specializing in firmware-to-cloud architecture."
+>
+	<div class="stack gap-20">
+		<main class="wrapper about">
+			<Hero
+				title="About"
+				tagline="Building across the full deep-tech stack—from low-level embedded firmware and autonomous robotics to production ML and AI systems."
+			/>
+
+			<section>
+				<h2 class="section-title">Background</h2>
+				<div class="content stack gap-4">
+					<p>
+						Most engineering teams hit friction at the
+						boundaries—firmware engineers don't want to touch cloud
+						ingestion, and backend/AI engineers don't want to debug
+						SPI timing or battery budgets. I work across that entire
+						boundary.
+					</p>
+					<p>
+						Over the past 2.5+ years, I’ve owned hardware-to-cloud
+						products from initial board bring-up and modular
+						firmware through decoupled MLOps pipelines and
+						commercial deployment. Whether it's squeezing real-time
+						stereo noise cancellation into an ESP32-S3 under strict
+						framework constraints, bypassing Raspberry Pi 5 RP1 SPI
+						timing bugs, or leading cross-functional teams to ship
+						connected wearables, I optimize for clean architecture,
+						measurable trade-offs, and systems that survive the
+						field.
+					</p>
+				</div>
+			</section>
+
+			<section>
+				<h2 class="section-title">Experience</h2>
+				<div class="content experience-list">
+					<article class="experience-item">
+						<h3>
+							Software & AI Engineer — Rovonize Systems{" "}
+							<span>(Present)</span>
+						</h3>
+						<p>
+							Architecting software, autonomy, and integration
+							workflows for unmanned aerial vehicles (UAVs) and
+							unmanned ground vehicles (UGVs), including MAVLink
+							telemetry, GPS-denied VIO R&D, and enterprise
+							backend systems.
+						</p>
+					</article>
+
+					<article class="experience-item">
+						<h3>
+							Embedded Firmware Consultant — Independent /
+							Freelance
+						</h3>
+						<p>
+							Delivering production-ready embedded firmware, SMD
+							hardware bring-up, and audio-to-cloud
+							prototyping—including a dual-microphone ESP32-S3
+							wearable with on-device DSP, multi-sensor wear
+							detection, and 4-bit SDMMC batch sync.
+						</p>
+					</article>
+
+					<article class="experience-item">
+						<h3>
+							Product Lead Engineer (ML Intern → Junior ML Dev →
+							Lead) — Brainwired
+						</h3>
+						<p>
+							Led end-to-end hardware-to-cloud delivery for
+							commercial livestock and companion-animal health
+							wearables. Managed cross-functional engineering
+							teams (ML, Embedded, and Full-Stack) while owning
+							system architecture, duty-cycled power budgeting,
+							decoupled MLOps/DevOps, and in-app OTA rollouts.
+						</p>
+					</article>
+				</div>
+			</section>
+
+			<section>
+				<h2 class="section-title">Technical Spec Sheet</h2>
+				<div class="content">
+					<ul class="spec-list">
+						<li>
+							<strong>Hardware & MCUs:</strong> ESP32-S3, STM32
+							(H7 dual-core), Raspberry Pi 5 / Linux Edge, Pixhawk
+							/ ArduPilot, Bosch BMI270, I2S MEMS Microphones,
+							Optical Proximity Sensors
+						</li>
+						<li>
+							<strong>Firmware & Protocols:</strong> C, C++,
+							FreeRTOS, Arduino-ESP32, MAVLink, MQTT, REST, OTA
+						</li>
+						<li>
+							<strong>AI, ML &amp; LLM Systems:</strong> PyTorch, TensorFlow, OpenCV, YOLO,
+							Time-Series &amp; Signal Classification, Local-First RAG (Ollama, LangChain,
+							ChromaDB, BGE-Reranker), Agentic AI Workflows, MLOps
+						</li>
+						<li>
+							<strong>Backend, Cloud &amp; DevOps:</strong> Python (3.12+), FastAPI, Pydantic v2,
+							PostgreSQL, Docker, AWS, Linux, REST / MQTT
+						</li>
+						<li>
+							<strong>Engineering Hygiene:</strong> Clean
+							Architecture, Pytest, Hardware-in-the-Loop &
+							Isolation Testing, Git / GitLab, uv, Ruff
+						</li>
+					</ul>
+				</div>
+			</section>
+
+			<section>
+				<h2 class="section-title">Education</h2>
+				<div class="content">
+					<p>B.Tech in Robotics & Automation (Graduated 2024)</p>
+				</div>
+			</section>
+		</main>
+
+		<ContactCTA />
+	</div>
+</BaseLayout>
+
+<style>
+	.about {
+		display: flex;
+		flex-direction: column;
+		gap: 3.5rem;
+	}
+
+	section {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		color: var(--gray-200);
+	}
+
+	.section-title {
+		grid-column-start: 1;
+		font-size: var(--text-xl);
+		color: var(--gray-0);
+	}
+
+	.content {
+		grid-column: 2 / 4;
+	}
+
+	.experience-list {
+		display: flex;
+		flex-direction: column;
+		gap: 1.75rem;
+	}
+
+	.experience-item h3 {
+		font-size: var(--text-lg);
+		color: var(--gray-0);
+		margin-bottom: 0.4rem;
+	}
+
+	.experience-item h3 span {
+		font-style: italic;
+		font-weight: 400;
+		color: var(--gray-400);
+	}
+
+	.spec-list {
+		display: flex;
+		flex-direction: column;
+		gap: 0.85rem;
+		padding-left: 1.25rem;
+	}
+
+	.spec-list strong {
+		color: var(--gray-0);
+	}
+
+	.content :global(a) {
+		text-decoration: 1px solid underline transparent;
+		text-underline-offset: 0.25em;
+		transition: text-decoration-color var(--theme-transition);
+	}
+
+	.content :global(a:hover),
+	.content :global(a:focus) {
+		text-decoration-color: currentColor;
+	}
+
+	@media (min-width: 50em) {
+		.about {
+			display: grid;
+			grid-template-columns: 1fr 60% 1fr;
+		}
+
+		.about > :global(:first-child) {
+			grid-column-start: 2;
+		}
+
+		section {
+			display: contents;
+			font-size: var(--text-lg);
+		}
+	}
+</style>

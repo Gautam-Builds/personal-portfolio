@@ -1,0 +1,67 @@
+---
+import Icon from './Icon.astro';
+---
+
+<section class="box skills">
+	<div class="stack gap-2 lg:gap-4">
+		<Icon icon="terminal-window" color="var(--accent-regular)" size="2.5rem" gradient />
+		<h2>Low-Level Hardware & Bring-Up</h2>
+		<p>Production C/C++ firmware on ESP32-S3, STM32, and Linux edge nodes. Experienced debugging at the bus level—I2S, 4-bit SDMMC, SPI timing workarounds, power budgets, and multi-sensor state machines.</p>
+	</div>
+	<div class="stack gap-2 lg:gap-4">
+		<Icon icon="rocket-launch" color="var(--accent-regular)" size="2.5rem" gradient />
+		<h2>Applied ML, AI &amp; Deep Tech</h2>
+		<p>Production ML pipelines (PyTorch, TensorFlow, OpenCV, YOLO), local-first RAG &amp; agentic AI workflows (Ollama, LangChain, ChromaDB), real-time edge DSP, and autonomous UAV/UGV robotics.</p>
+	</div>
+	<div class="stack gap-2 lg:gap-4">
+		<Icon icon="strategy" color="var(--accent-regular)" size="2.5rem" gradient />
+		<h2>Cloud Ingestion & Product Ownership</h2>
+		<p>End-to-end architecture from PCB to dashboard—FastAPI backends, PostgreSQL, Docker, decoupled MLOps/DevOps pipelines, and zero-recall in-app OTA delivery.</p>
+	</div>
+</section>
+
+<style>
+	.box {
+		border: 1px solid var(--gray-800);
+		border-radius: 8px;
+		padding: 1.5rem;
+		background-color: var(--gray-900);
+		box-shadow: var(--shadow-sm);
+		transition: border-color var(--theme-transition);
+	}
+
+	.box:hover {
+		border-color: #10b981;
+	}
+
+	.skills {
+		display: flex;
+		flex-direction: column;
+		gap: 3rem;
+	}
+
+	.skills h2 {
+		font-size: var(--text-lg);
+	}
+
+	.skills p {
+		color: var(--gray-400);
+	}
+
+	@media (min-width: 50em) {
+		.box {
+			border-radius: 8px;
+			padding: 2.5rem;
+		}
+
+		.skills {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 5rem;
+		}
+
+		.skills h2 {
+			font-size: var(--text-2xl);
+		}
+	}
+</style>

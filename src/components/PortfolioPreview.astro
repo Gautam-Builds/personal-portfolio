@@ -1,0 +1,184 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+	project: CollectionEntry<'work'>;
+}
+
+const { data, id } = Astro.props.project;
+
+const visibilityTone = data.visibility === 'public' ? 'emerald' : 'amber';
+const visibilityLabel = data.visibility.toUpperCase();
+const typeLabel = data.projectType.toUpperCase();
+---
+
+<a class="card" href={`/work/${id}`}>
+	<div class="cover">
+		<img src={data.img} alt={data.img_alt || ''} loading="lazy" decoding="async" />
+	</div>
+
+	<div class="card-body">
+		<div class="badges">
+			<span class="badge badge-emerald">{typeLabel}</span>
+			<span class:list={['badge', `badge-${visibilityTone}`]}>{visibilityLabel}</span>
+		</div>
+
+		<h3 class="title">{data.title}</h3>
+		<p class="description">{data.description}</p>
+
+		<dl class="meta">
+			<div class="meta-row">
+				<dt>ROLE:</dt>
+				<dd>{data.role}</dd>
+			</div>
+			<div class="meta-row">
+				<dt>STATUS:</dt>
+				<dd>{data.status}</dd>
+			</div>
+		</dl>
+
+		<ul class="tags" aria-label="Technologies">
+			{data.tags.map((tag) => (
+				<li class="tag">{tag}</li>
+			))}
+		</ul>
+	</div>
+</a>
+
+<style>
+	.card {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		background: var(--gray-900);
+		border: 1px solid var(--gray-800);
+		border-radius: 8px;
+		overflow: hidden;
+		box-shadow: var(--shadow-sm);
+		text-decoration: none;
+		color: inherit;
+		transition:
+			border-color var(--theme-transition),
+			box-shadow var(--theme-transition);
+	}
+
+	.card:hover {
+		border-color: #10b981;
+		box-shadow: var(--shadow-md);
+	}
+
+	.cover {
+		width: 100%;
+		aspect-ratio: 1200 / 630;
+		overflow: hidden;
+		border-bottom: 1px solid var(--gray-800);
+		background: #0b0e14;
+	}
+
+	.cover img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.card-body {
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+		gap: 0.75rem;
+		padding: 1.25rem;
+	}
+
+	.badges {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.badge {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		font-weight: 600;
+		letter-spacing: 0.05em;
+		padding: 0.2rem 0.55rem;
+		border-radius: 4px;
+		border: 1px solid transparent;
+		line-height: 1.3;
+	}
+
+	.badge-emerald {
+		color: var(--accent-regular);
+		background: var(--accent-subtle-overlay);
+		border-color: var(--accent-overlay);
+	}
+
+	.badge-amber {
+		color: var(--accent-amber);
+		background: rgba(245, 158, 11, 0.12);
+		border-color: rgba(245, 158, 11, 0.35);
+	}
+
+	.title {
+		font-family: var(--font-brand);
+		font-size: var(--text-lg);
+		font-weight: 600;
+		line-height: 1.25;
+		color: var(--gray-0);
+	}
+
+	.description {
+		font-size: var(--text-sm);
+		line-height: 1.55;
+		color: var(--gray-300);
+	}
+
+	.meta {
+		display: flex;
+		flex-direction: column;
+		gap: 0.3rem;
+		padding-top: 0.5rem;
+		border-top: 1px solid var(--gray-800);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		line-height: 1.4;
+	}
+
+	.meta-row {
+		display: flex;
+		gap: 0.4rem;
+		align-items: baseline;
+	}
+
+	.meta-row dt {
+		color: var(--accent-regular);
+		font-weight: 600;
+		flex-shrink: 0;
+	}
+
+	.meta-row dd {
+		margin: 0;
+		color: var(--gray-200);
+	}
+
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		list-style: none;
+		padding: 0;
+		margin-top: auto;
+		padding-top: 0.35rem;
+	}
+
+	.tag {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		color: var(--gray-300);
+		background: var(--gray-999);
+		border: 1px solid var(--gray-800);
+		border-radius: 4px;
+		padding: 0.15rem 0.45rem;
+		white-space: nowrap;
+	}
+</style>

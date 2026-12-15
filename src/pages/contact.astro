@@ -1,0 +1,573 @@
+---
+import Hero from "../components/Hero.astro";
+import Icon from "../components/Icon.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+	title="Contact | Gautam Sunil"
+	description="Get in touch with Gautam Sunil for Embedded AI, Edge Systems roles, or independent engineering consulting."
+>
+	<div class="stack gap-15 contact-page">
+		<header class="contact-header">
+			<Hero
+				title="Contact"
+				tagline="Open to Deep Tech, ML/AI & Embedded Systems engineering roles and select independent consulting projects."
+				align="start"
+			/>
+		</header>
+
+		<main class="contact-grid">
+			<section class="panel form-panel" aria-labelledby="inquiry-heading">
+				<h2 id="inquiry-heading" class="panel-heading">
+					Send an Inquiry
+				</h2>
+				<form
+					id="contact-form"
+					action="https://api.web3forms.com/submit"
+					method="POST"
+					class="contact-form"
+				>
+					<input
+						type="hidden"
+						name="access_key"
+						value="4c372fe1-7a97-4185-87a8-c938ebf2ba4b"
+					/>
+					<input
+						type="hidden"
+						name="subject"
+						value="New Portfolio Inquiry — Gautam Sunil"
+					/>
+					<input
+						type="checkbox"
+						name="botcheck"
+						class="hidden"
+						style="display: none;"
+					/>
+
+					<div class="field">
+						<label for="inquiry_type">Inquiry Type</label>
+						<select id="inquiry_type" name="inquiry_type" required>
+							<option value="Full-Time Engineering Role">
+								Full-Time Engineering Role
+							</option>
+							<option value="Freelance / Consulting Project">
+								Freelance / Consulting Project
+							</option>
+							<option value="Technical Advisory / Other">
+								Technical Advisory / Other
+							</option>
+						</select>
+					</div>
+
+					<div class="field">
+						<label for="name">Name</label>
+						<input
+							id="name"
+							type="text"
+							name="name"
+							placeholder="Your name"
+							required
+						/>
+					</div>
+
+					<div class="field">
+						<label for="email">Email</label>
+						<input
+							id="email"
+							type="email"
+							name="email"
+							placeholder="you@company.com"
+							required
+						/>
+					</div>
+
+					<div class="field">
+						<label for="message">Project / Role Details</label>
+						<textarea
+							id="message"
+							name="message"
+							rows="5"
+							placeholder="Share timeline, hardware/system context, or role details..."
+							required
+						></textarea>
+					</div>
+
+					<div class="form-actions">
+						<button
+							type="submit"
+							class="submit-btn"
+							id="submit-btn"
+						>
+							Send Message
+							<Icon icon="paper-plane-tilt" size="1.15em" />
+						</button>
+						<p
+							id="form-status"
+							class="form-status"
+							role="status"
+							aria-live="polite"
+						></p>
+					</div>
+				</form>
+
+				<p class="trust-line">
+					NDA-friendly. Consulting deliverables include clean Git
+					repositories, hardware-isolation tests, and architecture
+					documentation.
+				</p>
+			</section>
+
+			<aside class="sidebar stack gap-8">
+				<section
+					class="panel"
+					aria-labelledby="direct-channels-heading"
+				>
+					<h2 id="direct-channels-heading" class="panel-heading">
+						Direct Channels
+					</h2>
+					<div class="email-box">
+						<code class="email-address">
+							contact.gautamsunil@gmail.com
+						</code>
+						<button
+							type="button"
+							id="copy-email-btn"
+							class="copy-btn"
+						>
+							Copy Email
+						</button>
+					</div>
+
+					<div class="channel-links">
+						<a
+							href="https://www.linkedin.com/in/gautam-sunil"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="channel-link"
+						>
+							<Icon icon="linkedin-logo" size="1.25em" />
+							<span>LinkedIn</span>
+							<Icon icon="arrow-right" size="1em" />
+						</a>
+						<a
+							href="https://github.com/Gautam-Builds"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="channel-link"
+						>
+							<Icon icon="github-logo" size="1.25em" />
+							<span>GitHub</span>
+							<Icon icon="arrow-right" size="1em" />
+						</a>
+					</div>
+				</section>
+
+				<section
+					class="panel"
+					aria-labelledby="consulting-scopes-heading"
+				>
+					<h2 id="consulting-scopes-heading" class="panel-heading">
+						Independent Consulting Scopes
+					</h2>
+					<ul class="scopes-list">
+						<li class="scope-item">
+							<h3>Firmware &amp; Board Bring-Up</h3>
+							<p>
+								ESP32-S3 / STM32 C/C++ firmware, FreeRTOS,
+								I2S/SPI/SDMMC debugging, and power-state
+								optimization.
+							</p>
+						</li>
+						<li class="scope-item">
+							<h3>Hardware-to-Cloud MVPs</h3>
+							<p>
+								End-to-end prototyping from sensor node to
+								FastAPI backend, cloud ingestion, and OTA
+								workflows.
+							</p>
+						</li>
+						<li class="scope-item">
+							<h3>Edge Linux &amp; Robotics Integration</h3>
+							<p>
+								Custom Linux sensor drivers, MAVLink/ArduPilot
+								integration, and hardware-in-the-loop testing.
+							</p>
+						</li>
+						<li class="scope-item">
+							<h3>Applied AI, ML &amp; Local RAG Pipelines</h3>
+							<p>
+								Custom PyTorch/computer-vision models,
+								time-series analytics, and private local-first
+								RAG / agentic AI backends (FastAPI, Ollama,
+								ChromaDB).
+							</p>
+						</li>
+					</ul>
+				</section>
+			</aside>
+		</main>
+	</div>
+</BaseLayout>
+
+<script>
+	const form = document.getElementById(
+		"contact-form",
+	) as HTMLFormElement | null;
+	const submitBtn = document.getElementById(
+		"submit-btn",
+	) as HTMLButtonElement | null;
+	const formStatus = document.getElementById("form-status");
+	const copyBtn = document.getElementById(
+		"copy-email-btn",
+	) as HTMLButtonElement | null;
+
+	if (copyBtn) {
+		copyBtn.addEventListener("click", async () => {
+			try {
+				await navigator.clipboard.writeText(
+					"contact.gautamsunil@gmail.com",
+				);
+				copyBtn.textContent = "Copied ✓";
+				setTimeout(() => {
+					copyBtn.textContent = "Copy Email";
+				}, 2000);
+			} catch {
+				copyBtn.textContent = "Copy Failed";
+				setTimeout(() => {
+					copyBtn.textContent = "Copy Email";
+				}, 2000);
+			}
+		});
+	}
+
+	if (form && formStatus && submitBtn) {
+		form.addEventListener("submit", async (e) => {
+			e.preventDefault();
+			const formData = new FormData(form);
+			const accessKey = String(formData.get("access_key") || "");
+
+			if (!accessKey) {
+				formStatus.textContent =
+					"Form endpoint not configured yet. Please use Copy Email or direct channels on the right.";
+				formStatus.dataset.state = "error";
+				return;
+			}
+
+			submitBtn.disabled = true;
+			formStatus.textContent = "Sending...";
+			formStatus.dataset.state = "pending";
+
+			try {
+				const response = await fetch(
+					"https://api.web3forms.com/submit",
+					{
+						method: "POST",
+						body: formData,
+					},
+				);
+				const data = await response.json();
+
+				if (response.ok && data.success) {
+					formStatus.textContent =
+						data.message ||
+						"Message received — I'll respond within 24–48 hours.";
+					formStatus.dataset.state = "success";
+					form.reset();
+				} else {
+					formStatus.textContent =
+						data.message ||
+						"Unable to send right now. Please email contact.gautamsunil@gmail.com.";
+					formStatus.dataset.state = "error";
+				}
+			} catch {
+				formStatus.textContent =
+					"Network error while sending. Please email contact.gautamsunil@gmail.com directly.";
+				formStatus.dataset.state = "error";
+			} finally {
+				submitBtn.disabled = false;
+			}
+		});
+	}
+</script>
+
+<style>
+	.contact-page {
+		width: 100%;
+		max-width: 76rem;
+		margin-inline: auto;
+		padding-inline: clamp(1.25rem, 3vw, 2.5rem);
+		padding-bottom: 4rem;
+	}
+
+	.contact-header {
+		padding-bottom: 2rem;
+		border-bottom: 1px solid var(--gray-800);
+	}
+
+	.contact-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 2rem;
+		align-items: start;
+	}
+
+	.panel {
+		background: var(--gray-900);
+		border: 1px solid var(--gray-800);
+		border-radius: 8px;
+		padding: 1.5rem;
+		box-shadow: var(--shadow-sm);
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+	}
+
+	.panel-heading {
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--accent-regular);
+	}
+
+	.contact-form {
+		display: flex;
+		flex-direction: column;
+		gap: 1.15rem;
+	}
+
+	.field {
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+	}
+
+	.field label {
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		font-weight: 500;
+		color: var(--gray-200);
+	}
+
+	.field input,
+	.field select,
+	.field textarea {
+		width: 100%;
+		padding: 0.75rem 0.9rem;
+		font-family: var(--font-body);
+		font-size: var(--text-base);
+		color: var(--gray-0);
+		background-color: var(--gray-900);
+		border: 1px solid var(--gray-800);
+		border-radius: 6px;
+		transition:
+			border-color var(--theme-transition),
+			box-shadow var(--theme-transition);
+	}
+
+	:global(:root.theme-dark) .field input,
+	:global(:root.theme-dark) .field select,
+	:global(:root.theme-dark) .field textarea {
+		background-color: #121721;
+		border-color: #1f2937;
+	}
+
+	.field input:focus,
+	.field select:focus,
+	.field textarea:focus {
+		outline: none;
+		border-color: #10b981;
+		box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+	}
+
+	.contact-form input:-webkit-autofill,
+	.contact-form input:-webkit-autofill:hover,
+	.contact-form input:-webkit-autofill:focus,
+	.contact-form textarea:-webkit-autofill,
+	.contact-form select:-webkit-autofill {
+		-webkit-box-shadow: 0 0 0 1000px #121721 inset;
+		-webkit-text-fill-color: #f3f4f6;
+		transition: background-color 5000s ease-in-out 0s;
+	}
+
+	.field textarea {
+		resize: vertical;
+		min-height: 7.5rem;
+	}
+
+	.form-actions {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		margin-top: 0.25rem;
+	}
+
+	.submit-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		padding: 0.85rem 1.5rem;
+		font-family: var(--font-mono);
+		font-size: 0.9rem;
+		font-weight: 600;
+		color: #0b0e14;
+		background-color: #10b981;
+		border: 1px solid #10b981;
+		border-radius: 6px;
+		cursor: pointer;
+		transition:
+			background-color var(--theme-transition),
+			border-color var(--theme-transition);
+	}
+
+	.submit-btn:hover,
+	.submit-btn:focus-visible {
+		background-color: #34d399;
+		border-color: #34d399;
+	}
+
+	.submit-btn:disabled {
+		opacity: 0.65;
+		cursor: not-allowed;
+	}
+
+	.form-status {
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		line-height: 1.5;
+		min-height: 1.25rem;
+		color: var(--gray-300);
+	}
+
+	.form-status[data-state="success"] {
+		color: #10b981;
+	}
+
+	.form-status[data-state="error"] {
+		color: var(--accent-amber);
+	}
+
+	.trust-line {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		line-height: 1.6;
+		color: var(--gray-400);
+		padding-top: 1rem;
+		border-top: 1px solid var(--gray-800);
+	}
+
+	.email-box {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		padding: 0.75rem 0.9rem;
+		background: var(--gray-999);
+		border: 1px solid var(--gray-800);
+		border-radius: 6px;
+	}
+
+	.email-address {
+		font-family: var(--font-mono);
+		font-size: 0.82rem;
+		color: var(--gray-100);
+		word-break: break-all;
+	}
+
+	.copy-btn {
+		padding: 0.35rem 0.75rem;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 600;
+		color: var(--accent-regular);
+		background: var(--accent-subtle-overlay);
+		border: 1px solid var(--accent-overlay);
+		border-radius: 4px;
+		cursor: pointer;
+		transition:
+			background-color var(--theme-transition),
+			border-color var(--theme-transition);
+	}
+
+	.copy-btn:hover,
+	.copy-btn:focus-visible {
+		border-color: #10b981;
+	}
+
+	.channel-links {
+		display: flex;
+		flex-direction: column;
+		gap: 0.6rem;
+	}
+
+	.channel-link {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.7rem 0.9rem;
+		border: 1px solid var(--gray-800);
+		border-radius: 6px;
+		background: var(--gray-999);
+		color: var(--gray-100);
+		text-decoration: none;
+		font-size: var(--text-sm);
+		font-weight: 500;
+		transition:
+			border-color var(--theme-transition),
+			color var(--theme-transition);
+	}
+
+	.channel-link span {
+		margin-right: auto;
+	}
+
+	.channel-link:hover,
+	.channel-link:focus-visible {
+		border-color: #10b981;
+		color: var(--accent-regular);
+	}
+
+	.scopes-list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.85rem;
+	}
+
+	.scope-item {
+		padding: 0.9rem;
+		border: 1px solid var(--gray-800);
+		border-radius: 6px;
+		background: var(--gray-999);
+	}
+
+	.scope-item h3 {
+		font-size: 0.95rem;
+		font-weight: 600;
+		color: var(--gray-0);
+		margin-bottom: 0.35rem;
+	}
+
+	.scope-item p {
+		font-size: var(--text-sm);
+		line-height: 1.55;
+		color: var(--gray-300);
+	}
+
+	@media (min-width: 56rem) {
+		.contact-grid {
+			grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+			gap: 2.5rem;
+		}
+
+		.panel {
+			padding: 2rem;
+		}
+	}
+</style>

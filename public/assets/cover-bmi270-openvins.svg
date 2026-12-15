@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <pattern id="grid3" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#334155" opacity="0.45" />
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#0B0E14" />
+  <rect width="1200" height="630" fill="url(#grid3)" />
+  <rect x="28" y="28" width="1144" height="574" rx="12" fill="none" stroke="#1F2937" stroke-width="2" />
+  <text x="64" y="82" font-family="monospace" font-size="16" fill="#10B981" letter-spacing="2">PRJ-03 // OPEN SOURCE // LINUX SPI &amp; VIO</text>
+  <rect x="975" y="58" width="160" height="32" rx="4" fill="#121721" stroke="#10B981" stroke-width="1.5" />
+  <text x="1055" y="79" font-family="monospace" font-size="13" fill="#10B981" text-anchor="middle">PUBLIC REPO</text>
+  <text x="64" y="138" font-family="sans-serif" font-size="36" font-weight="700" fill="#F3F4F6">RPi 5 BMI270 "Ghost CS" &amp; OpenVINS VIO</text>
+  <text x="64" y="172" font-family="monospace" font-size="16" fill="#9CA3AF">RP1 Hardware SPI Workaround • 8KB Burst Init • 200 Hz IMU • Monocular Drift Analysis</text>
+  
+  <rect x="64" y="220" width="1072" height="205" rx="8" fill="#121721" stroke="#1F2937" stroke-width="2" />
+  <text x="96" y="255" font-family="monospace" font-size="13" fill="#9CA3AF">HW CS (RP1 GLITCH)</text>
+  <polyline points="280,242 360,242 360,262 520,262 520,242 545,242 545,262 720,262 720,242 1080,242" fill="none" stroke="#EF4444" stroke-width="2.5" />
+  <text x="532" y="236" font-family="monospace" font-size="11" fill="#EF4444" text-anchor="middle">GLITCH</text>
+  <text x="96" y="325" font-family="monospace" font-size="13" fill="#10B981">GHOST CS (GPIO)</text>
+  <polyline points="280,310 360,310 360,332 960,332 960,310 1080,310" fill="none" stroke="#10B981" stroke-width="3" />
+  <text x="660" y="325" font-family="monospace" font-size="12" fill="#10B981" text-anchor="middle">UNINTERRUPTED 8KB FIRMWARE BURST</text>
+  <text x="96" y="390" font-family="monospace" font-size="13" fill="#9CA3AF">SPI MOSI / SCLK</text>
+  <polyline points="280,388 380,388 390,372 400,388 410,372 420,388 430,372 440,388 450,372 460,388 470,372 480,388 490,372 500,388 510,372 520,388 530,372 540,388 550,372 560,388 570,372 580,388 590,372 600,388 610,372 620,388 630,372 640,388 650,372 660,388 670,372 680,388 690,372 700,388 710,372 720,388 730,372 740,388 750,372 760,388 770,372 780,388 790,372 800,388 810,372 820,388 830,372 840,388 850,372 860,388 870,372 880,388 890,372 900,388 910,372 920,388 930,372 940,388 1080,388" fill="none" stroke="#38BDF8" stroke-width="2" />
+  <rect x="64" y="455" width="1072" height="90" rx="8" fill="#121721" stroke="#1F2937" stroke-width="1.5" />
+  <text x="96" y="492" font-family="monospace" font-size="14" fill="#10B981">VIO RESULT //</text>
+  <text x="225" y="492" font-family="sans-serif" font-size="15" fill="#F3F4F6">Closed-loop OpenVINS in RViz + Root-Cause Analysis of Monocular Drift</text>
+  <text x="96" y="522" font-family="monospace" font-size="13" fill="#9CA3AF">HARDWARE: Raspberry Pi 5 (RP1) + Bosch BMI270  |  REPO: github.com/Gautam-Builds/rpi-bmi270-ghost-spi</text>
+</svg>

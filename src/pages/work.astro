@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import ContactCTA from '../components/ContactCTA.astro';
+import Grid from '../components/Grid.astro';
+import Hero from '../components/Hero.astro';
+import PortfolioPreview from '../components/PortfolioPreview.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const projects = (await getCollection('work')).sort(
+	(a, b) => a.data.featuredOrder - b.data.featuredOrder,
+);
+---
+
+<BaseLayout
+	title="Engineering Work | Gautam Sunil"
+	description="Selected embedded AI, firmware-to-cloud, and robotics case studies by Gautam Sunil."
+>
+	<div class="stack gap-20">
+		<main class="wrapper stack gap-8">
+			<Hero
+				title="Engineering Work"
+				tagline="Production firmware, hardware-to-cloud architectures, and open-source low-level drivers."
+				align="start"
+			/>
+			<Grid variant="offset">
+				{projects.map((project) => (
+					<li>
+						<PortfolioPreview project={project} />
+					</li>
+				))}
+			</Grid>
+		</main>
+		<ContactCTA />
+	</div>
+</BaseLayout>
