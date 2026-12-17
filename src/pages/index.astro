@@ -13,11 +13,10 @@ import Skills from "../components/Skills.astro";
 // Layout import — provides basic page elements: <head>, <nav>, <footer> etc.
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-// Content Fetching: List four featured work projects sorted by featuredOrder
+// Content Fetching: List featured work projects sorted by featuredOrder
 const projects = (await getCollection("work"))
 	.filter((project) => project.data.featured)
-	.sort((a, b) => a.data.featuredOrder - b.data.featuredOrder)
-	.slice(0, 4);
+	.sort((a, b) => a.data.featuredOrder - b.data.featuredOrder);
 
 // Full Astro Component Syntax:
 // https://docs.astro.build/basics/astro-components/

@@ -318,6 +318,50 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 		margin-block: 1.75rem;
 	}
 
+	.content :global(table) {
+		display: block;
+		width: 100%;
+		overflow-x: auto;
+		border-collapse: collapse;
+		margin-block: 1.5rem;
+		font-size: 0.88rem;
+		border: 1px solid var(--gray-800);
+		border-radius: 8px;
+		background: var(--gray-900);
+	}
+
+	.content :global(th),
+	.content :global(td) {
+		padding: 0.65rem 0.85rem;
+		border-bottom: 1px solid var(--gray-800);
+		border-right: 1px solid var(--gray-800);
+		text-align: left;
+		vertical-align: top;
+	}
+
+	.content :global(th) {
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		font-weight: 600;
+		letter-spacing: 0.03em;
+		color: var(--accent-regular);
+		background: var(--gray-999);
+	}
+
+	.content :global(tr:last-child td) {
+		border-bottom: none;
+	}
+
+	.content :global(th:last-child),
+	.content :global(td:last-child) {
+		border-right: none;
+	}
+
+	.content :global(td code) {
+		font-family: var(--font-mono);
+		font-size: 0.82rem;
+	}
+
 	.content :global(img) {
 		border-radius: 8px;
 		box-shadow: var(--shadow-sm);
@@ -376,6 +420,11 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
 		.content :global(blockquote) {
 			font-size: var(--text-xl);
+		}
+
+		.content :global(table) {
+			display: table;
+			overflow-x: visible;
 		}
 	}
 
