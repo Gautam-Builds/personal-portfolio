@@ -4,12 +4,17 @@ import '../styles/global.css';
 interface Props {
 	title?: string | undefined;
 	description?: string | undefined;
+	image?: string | undefined;
 }
 
 const {
 	title = 'Gautam Sunil — Embedded AI & Edge Systems Engineer',
 	description = 'Gautam Sunil — Embedded AI & Edge Systems Engineer specializing in firmware-to-cloud architecture.',
+	image,
 } = Astro.props;
+
+const canonicalURL = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const socialImageURL = image && Astro.site ? new URL(image, Astro.site) : undefined;
 ---
 
 <meta charset="utf-8" />
@@ -17,6 +22,22 @@ const {
 <meta name="viewport" content="width=device-width" />
 <meta name="generator" content={Astro.generator} />
 <title>{title}</title>
+
+{canonicalURL && <link rel="canonical" href={canonicalURL} />}
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Gautam Sunil" />
+<meta property="og:title" content={title} />
+{canonicalURL && <meta property="og:url" content={canonicalURL} />}
+{socialImageURL && <meta property="og:image" content={socialImageURL} />}
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content={socialImageURL ? 'summary_large_image' : 'summary'} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+{socialImageURL && <meta name="twitter:image" content={socialImageURL} />}
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" href="/favicon.ico" />
